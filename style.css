@@ -1,0 +1,124 @@
+/* Basic page setup */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* Main game card */
+.game-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 24px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    margin: 0 0 8px;
+    color: #252a45;
+}
+
+.subtitle {
+    margin: 0 0 22px;
+    color: #70758b;
+}
+
+.status {
+    min-height: 28px;
+    margin: 0 0 18px;
+    color: #333b68;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+/* 3-column grid makes the 3 x 3 board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 330px;
+    margin: 0 auto 22px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 12px;
+    background: #eef0ff;
+    color: #333b68;
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cell:hover:enabled {
+    background: #dfe3ff;
+    transform: translateY(-2px);
+}
+
+.cell:disabled {
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/* Different colors make X and O easy to tell apart */
+.cell.x {
+    color: #e05a75;
+}
+
+.cell.o {
+    color: #3977d5;
+}
+
+/* Winning cells get a highlighted background */
+.cell.winner {
+    background: #baf2d0;
+    color: #176b43;
+}
+
+.restart-button {
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #5b63d3;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.restart-button:hover {
+    background: #454db8;
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 3px;
+}
+
+/* Small-screen spacing */
+@media (max-width: 400px) {
+    .game-container {
+        padding: 24px 16px;
+    }
+
+    .board {
+        gap: 7px;
+    }
+}
